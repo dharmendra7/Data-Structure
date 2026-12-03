@@ -105,6 +105,26 @@ int Maximum(struct Node *p)
     return max;
 }
 
+int RecursiveMaximum(struct Node *p)
+{
+    int max = 0, x = 0;
+    if(p == 0)
+    {
+        return INT_MIN;
+    }
+    else
+    {   
+        x = RecursiveMaximum(p->next);
+        if(x > p->data)
+        {
+            return x;
+        }
+        else{
+            return p->data;
+        }
+    }
+}
+
 int main()
 {
     int a[] = {3, 5, 7, 10, 15};
@@ -121,6 +141,7 @@ int main()
     cout<<"Sum of the Elements in Linked List using Recursion function: "<<RecursiveSum(first)<<endl;
     
     cout<<"Maximum : "<<Maximum(first)<<endl;
+    cout<<"Maximum Recursive: "<<RecursiveMaximum(first)<<endl;
     return 0;
     
 }
